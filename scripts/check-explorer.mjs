@@ -103,6 +103,7 @@ const dependencies = {
   "./Citation": { Citation: () => null },
   "./RichText": { InlineText: ({ text }) => text },
   "./ProofNotesMark": { ProofNotesMark: () => React.createElement("svg", { className: "pa-pn-mark" }) },
+  "./FixedDate": { FixedDate: ({ date }) => date ? React.createElement("time", { className: "pa-fixed-date", dateTime: date.slice(0, 10) }, date.slice(0, 10)) : null },
 };
 const source = readFileSync(new URL("../src/components/proof-atlas/Explorer.tsx", import.meta.url), "utf8");
 const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2017, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText;

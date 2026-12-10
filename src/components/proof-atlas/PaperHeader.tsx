@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CatalogueLink } from "./CatalogueLink";
 import { InlineText } from "./RichText";
+import { FixedDate } from "./FixedDate";
 import { issueTypeLabels, severityLabels, tagLabels, type Severity } from "./types";
 
 type PaperHeaderProps = {
@@ -15,13 +16,14 @@ type PaperHeaderProps = {
   firstUploadedAt?: string;
   latestUploadedAt?: string;
   followUpLabel?: string;
+  fixedAt?: string | null;
   children?: ReactNode;
 };
 
-export function PaperHeader({ paperTitle, primaryUrl, severity, issueTypes, year, category, collection, version, firstUploadedAt, latestUploadedAt, followUpLabel, children }: PaperHeaderProps) {
+export function PaperHeader({ paperTitle, primaryUrl, severity, issueTypes, year, category, collection, version, firstUploadedAt, latestUploadedAt, followUpLabel, fixedAt, children }: PaperHeaderProps) {
   return <header className="pa-article-header">
     <div className="pa-paper-meta">
-      {severity && Object.hasOwn(severityLabels, severity) && <><span className={`pa-review-grade pa-severity-${severity}`}>{severityLabels[severity as Severity]}</span><span>·</span></>}
+      {severity && Object.hasOwn(severityLabels, severity) && <><span className={`pa-review-grade pa-severity-${severity}`}>{severityLabels[severity as Severity]}</span>{severity === "fixed" && <FixedDate date={fixedAt} />}<span>·</span></>}
       {followUpLabel && <><span>{followUpLabel}</span><span>·</span></>}
       <span>{year}</span><span>·</span><CatalogueLink field={category}>{category}</CatalogueLink>
       {collection && <><span>·</span><CatalogueLink tag={collection}>{tagLabels[collection]}</CatalogueLink></>}
